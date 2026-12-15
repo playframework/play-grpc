@@ -34,7 +34,7 @@ object Dependencies {
     val pekkoGrpc: String = PekkoGrpcBuildInfo.version
     val grpc: String      = PekkoGrpcBuildInfo.grpcVersion
 
-    val play = sys.props.getOrElse("play.version", "3.1.0-M10-de32fcb4-SNAPSHOT")
+    val play = sys.props.getOrElse("play.version", "3.1.0-M10-8e58e0a9-SNAPSHOT")
 
     val scalaTest         = "3.2.20"
     val scalaTestPlusPlay = "8.0.0-M2+99-ae5a27dd-SNAPSHOT"
