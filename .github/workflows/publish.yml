@@ -11,6 +11,7 @@ jobs:
     name: Publish / Scala 2.13 Artifacts
     uses: playframework/.github/.github/workflows/publish.yml@v3
     with:
+      sbt-prefetch-args: '++2.13.x update scalaCompilerBridgeBinaryJar'
       cmd: |
         export CI_SNAPSHOT_RELEASE=publish
         export CI_RELEASE=publishSigned
@@ -20,6 +21,7 @@ jobs:
     name: Publish / Scala 3 Artifacts
     uses: playframework/.github/.github/workflows/publish.yml@v3
     with:
+      sbt-prefetch-args: '-DUSE_BSL=true ++3.x update scalaCompilerBridgeBinaryJar'
       cmd: |
         export CI_SNAPSHOT_RELEASE=publish
         export CI_RELEASE=publishSigned
