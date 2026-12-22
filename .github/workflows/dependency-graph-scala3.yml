@@ -1,0 +1,31 @@
+# The shared workflow uses this name to tell the two dependency snapshots apart.
+name: Dependency Graph (Scala 3)
+on:
+  push:
+    branches:
+      - 0.11.x
+
+concurrency:
+  group: dependency-graph-scala3-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write # needed to submit the dependency graph
+
+jobs:
+  dependency-graph:
+    uses: playframework/.github/.github/workflows/dependency-graph.yml@v3
+    with:
+      # Match the Scala 3 build. The Scala 2 modules use Akka gRPC 2.1.5 in dependency-graph.yml.
+      sbt-opts: -DUSE_BSL=true
+      modules-ignore: >-
+        play-grpc-actions-testdata_2.13
+        play-grpc-generators_2.12
+        play-grpc-interop-test-java_2.13
+        play-grpc-interop-test-scala_2.13
+        play-grpc-runtime_2.13
+        play-grpc-scalatest_2.13
+        play-grpc-specs2_2.13
+        play-grpc-testdata_2.13
+        play-grpc-testkit_2.13
+        play-grpc_2.13
