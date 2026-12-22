@@ -15,3 +15,14 @@ permissions:
 jobs:
   dependency-graph:
     uses: playframework/.github/.github/workflows/dependency-graph.yml@v3
+    with:
+      # Akka gRPC 2.1.5 only supports Scala 2. See dependency-graph-scala3.yml for Scala 3.
+      modules-ignore: >-
+        play-grpc-actions-testdata_3
+        play-grpc-interop-test-java_3
+        play-grpc-interop-test-scala_3
+        play-grpc-runtime_3
+        play-grpc-scalatest_3
+        play-grpc-specs2_3
+        play-grpc-testdata_3
+        play-grpc-testkit_3
