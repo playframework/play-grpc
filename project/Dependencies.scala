@@ -37,7 +37,7 @@ object Dependencies {
     val play = sys.props.getOrElse("play.version", "3.1.0-M10-356a652e-SNAPSHOT")
 
     val scalaTest         = "3.2.20"
-    val scalaTestPlusPlay = "8.0.0-M2+120-682807a1-SNAPSHOT"
+    val scalaTestPlusPlay = "8.0.0-M2+125-09a63d78-SNAPSHOT"
 
     val macwire = "2.6.5"
   }
